@@ -24,12 +24,13 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
 
         $response = $this->post(route('login.store'), [
-            'email' => $user->email,
+            'username' => $user->email,
             'password' => 'password',
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard'));
+        $this->get(route('dashboard'))->assertOk();
     }
 
     public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge()
@@ -46,7 +47,7 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->withTwoFactor()->create();
 
         $response = $this->post(route('login'), [
-            'email' => $user->email,
+            'username' => $user->email,
             'password' => 'password',
         ]);
 
@@ -60,7 +61,7 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
 
         $this->post(route('login.store'), [
-            'email' => $user->email,
+            'username' => $user->email,
             'password' => 'wrong-password',
         ]);
 
@@ -84,10 +85,24 @@ class AuthenticationTest extends TestCase
         RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
 
         $response = $this->post(route('login.store'), [
-            'email' => $user->email,
+            'username' => $user->email,
             'password' => 'wrong-password',
         ]);
 
         $response->assertTooManyRequests();
+    }
+
+    public function test_users_can_authenticate_with_a_username()
+    {
+        $user = User::factory()->create(['username' => 'admin']);
+
+        $response = $this->post(route('login.store'), [
+            'username' => 'admin',
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('dashboard'));
+        $this->get(route('dashboard'))->assertOk();
     }
 }

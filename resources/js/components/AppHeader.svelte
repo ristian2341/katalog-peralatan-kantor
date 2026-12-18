@@ -71,7 +71,7 @@
         },
     ]);
 
-    const rightNavItems: NavItem[] = [
+  /*   const rightNavItems: NavItem[] = [
         {
             title: 'Repository',
             href: 'https://github.com/laravel/svelte-starter-kit',
@@ -82,7 +82,7 @@
             href: 'https://laravel.com/docs/starter-kits#svelte',
             icon: BookOpen,
         },
-    ];
+    ]; */
 </script>
 
 <div>
@@ -131,7 +131,7 @@
                                     </Link>
                                 {/each}
                             </nav>
-                            <div class="flex flex-col space-y-4">
+                           <!--  <div class="flex flex-col space-y-4">
                                 {#each rightNavItems as item (toUrl(item.href))}
                                     <a
                                         href={toUrl(item.href)}
@@ -145,7 +145,7 @@
                                         <span>{item.title}</span>
                                     </a>
                                 {/each}
-                            </div>
+                            </div> -->
                         </div>
                     </SheetContent>
                 </Sheet>
@@ -201,7 +201,7 @@
                         />
                     </Button>
 
-                    <div class="hidden space-x-1 lg:flex">
+                    <!-- <div class="hidden space-x-1 lg:flex">
                         {#each rightNavItems as item (toUrl(item.href))}
                             <TooltipProvider delayDuration={0}>
                                 <Tooltip>
@@ -229,7 +229,7 @@
                                 </Tooltip>
                             </TooltipProvider>
                         {/each}
-                    </div>
+                    </div> -->
                 </div>
 
                 <DropdownMenu>

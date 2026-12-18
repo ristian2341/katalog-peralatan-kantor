@@ -82,6 +82,16 @@ class Team extends Model
     }
 
     /**
+     * Get the team's equipment catalog.
+     *
+     * @return HasMany<Equipment, $this>
+     */
+    public function equipment(): HasMany
+    {
+        return $this->hasMany(Equipment::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

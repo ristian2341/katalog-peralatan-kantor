@@ -18,9 +18,14 @@
 
 <AppShell variant="sidebar">
     <AppSidebar />
-    <AppContent variant="sidebar" class="overflow-x-hidden">
+    <AppContent
+        variant="sidebar"
+        class="min-h-svh overflow-x-hidden bg-muted/30"
+    >
         <AppSidebarHeader {breadcrumbs} />
-        {@render children?.()}
+        <div class="mx-auto flex w-full max-w-[1600px] flex-1 flex-col">
+            {@render children?.()}
+        </div>
     </AppContent>
     <Toaster />
 </AppShell>

@@ -98,7 +98,7 @@
                             ? 'max-w-[120px] truncate font-medium'
                             : 'truncate font-semibold'}
                     >
-                        {currentTeam?.name ?? 'Select team'}
+                        {currentTeam?.name ?? 'Pilih tim'}
                     </span>
                 </div>
                 <ChevronsUpDown
@@ -118,7 +118,7 @@
         sideOffset={inHeader ? undefined : 4}
     >
         <DropdownMenuLabel class="text-xs text-muted-foreground"
-            >Teams</DropdownMenuLabel
+            >Tim</DropdownMenuLabel
         >
 
         {#each teams as team (team.id)}
@@ -161,7 +161,7 @@
                             }}
                         >
                             <Plus class={inHeader ? 'size-4' : 'h-4 w-4'} />
-                            <span class="text-muted-foreground">New team</span>
+                            <span class="text-muted-foreground">Tim baru</span>
                         </button>
                     {/snippet}
                 </DropdownMenuItem>

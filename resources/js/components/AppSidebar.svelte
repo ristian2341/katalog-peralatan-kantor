@@ -1,14 +1,12 @@
 <script lang="ts">
     import { Link, page } from '@inertiajs/svelte';
-    import BookOpen from 'lucide-svelte/icons/book-open';
-    import FolderGit2 from 'lucide-svelte/icons/folder-git-2';
     import LayoutGrid from 'lucide-svelte/icons/layout-grid';
+    import Package from 'lucide-svelte/icons/package';
+    import Users from 'lucide-svelte/icons/users';
     import type { Snippet } from 'svelte';
     import AppLogo from '@/components/AppLogo.svelte';
-    import NavFooter from '@/components/NavFooter.svelte';
     import NavMain from '@/components/NavMain.svelte';
     import NavUser from '@/components/NavUser.svelte';
-    import TeamSwitcher from '@/components/TeamSwitcher.svelte';
     import {
         Sidebar,
         SidebarContent,
@@ -19,7 +17,9 @@
         SidebarMenuItem,
     } from '@/components/ui/sidebar';
     import { dashboard } from '@/routes';
-    import type { NavItem, Team } from '@/types';
+    import { index as equipmentIndex } from '@/routes/equipment';
+    import { index as usersIndex } from '@/routes/users';
+    import type { Auth, NavItem, Team } from '@/types';
 
     let {
         children,
@@ -28,33 +28,35 @@
     } = $props();
 
     const currentTeam = $derived(page.props.currentTeam as Team | null);
+    const authUser = $derived((page.props.auth as Auth | undefined)?.user);
     const dashboardUrl = $derived(
         currentTeam ? dashboard(currentTeam.slug) : '/',
     );
-
+    const equipmentUrl = $derived(equipmentIndex());
     const mainNavItems = $derived<NavItem[]>([
         {
             title: 'Dashboard',
             href: dashboardUrl,
             icon: LayoutGrid,
         },
+        {
+            title: 'Peralatan Kantor',
+            href: equipmentUrl,
+            icon: Package,
+        },
+        ...(authUser?.role === 'admin' && currentTeam
+            ? [
+                  {
+                      title: 'Data User',
+                      href: usersIndex(currentTeam.slug),
+                      icon: Users,
+                  },
+              ]
+            : []),
     ]);
-
-    const footerNavItems: NavItem[] = [
-        {
-            title: 'Repository',
-            href: 'https://github.com/laravel/svelte-starter-kit',
-            icon: FolderGit2,
-        },
-        {
-            title: 'Documentation',
-            href: 'https://laravel.com/docs/starter-kits#svelte',
-            icon: BookOpen,
-        },
-    ];
 </script>
 
-<Sidebar collapsible="icon" variant="inset">
+<Sidebar collapsible="icon" variant="inset" class="border-r-0">
     <SidebarHeader>
         <SidebarMenu>
             <SidebarMenuItem>
@@ -71,11 +73,11 @@
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarMenu>
+        <!--<SidebarMenu>
             <SidebarMenuItem>
                 <TeamSwitcher />
-            </SidebarMenuItem>
-        </SidebarMenu>
+            </SidebarMenuItem> 
+        </SidebarMenu>-->
     </SidebarHeader>
 
     <SidebarContent>
@@ -83,7 +85,6 @@
     </SidebarContent>
 
     <SidebarFooter>
-        <NavFooter items={footerNavItems} />
         <NavUser />
     </SidebarFooter>
 </Sidebar>

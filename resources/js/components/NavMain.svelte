@@ -21,9 +21,9 @@
 </script>
 
 <SidebarGroup class="px-2 py-0">
-    <SidebarGroupLabel>Platform</SidebarGroupLabel>
+    <SidebarGroupLabel>Menu Utama</SidebarGroupLabel>
     <SidebarMenu>
-        {#each items as item (toUrl(item.href))}
+        {#each items as item (`${item.title}:${toUrl(item.href)}`)}
             <SidebarMenuItem>
                 <SidebarMenuButton
                     asChild
